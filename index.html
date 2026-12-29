@@ -346,6 +346,10 @@
       -webkit-tap-highlight-color: transparent;
     }
     .btn-modal-close:active { opacity: 0.88; transform: scale(0.98); }
+    .lang-switch { margin-left: auto; display: flex; gap: 2px; flex-shrink: 0; background: var(--surface); border: 0.5px solid var(--border2); border-radius: 100px; padding: 3px; }
+    .lang-switch button { background: transparent; border: none; color: var(--muted); border-radius: 100px; padding: 6px 10px; font: 500 12px 'DM Sans', sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .lang-switch button.active { background: var(--text); color: var(--bg); }
+    @media (max-width: 360px) { .nav-logo svg { width: 180px; height: auto; } }
   </style>
 </head>
 <body>
@@ -362,33 +366,32 @@
         <text x="156" y="17" font-family="Georgia,'Times New Roman',serif" font-size="17" font-weight="400" fill="#f0f0ee">GROUP</text>
       </svg>
     </div>
+    <div class="lang-switch"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button></div>
   </nav>
    <div class="hero">
     <div>
-      <div class="hero-headline">Ta carte de visite<br><strong>toujours dans ta poche.</strong></div>
-      <div class="hero-sub" style="margin-top:12px;">
-        Crée ta carte de visite virtuelle en 2 minutes. Partage ton QR code. Le client enregistre ton contact instantanément.
-      </div>
+      <div class="hero-headline" data-i18n="headline">Ta carte de visite<br><strong>toujours dans ta poche.</strong></div>
+      <div class="hero-sub" style="margin-top:12px;" data-i18n="sub">Crée ta carte de visite virtuelle en 2 minutes. Partage ton QR code. Le client enregistre ton contact instantanément.</div>
     </div>
 
-    <div class="steps-title">Comment ça marche</div>
+    <div class="steps-title" data-i18n="how">Comment ça marche</div>
 
     <div class="steps">
       <div class="step">
         <div class="step-num">1</div>
-        <div class="step-text"><strong>Tu crées ta carte</strong> avec tes coordonnées professionnelles.</div>
+        <div class="step-text" data-i18n="step1"><strong>Tu crées ta carte</strong> avec tes coordonnées professionnelles.</div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
-        <div class="step-text"><strong>Tu l’ajoutes à ton écran d’accueil</strong> pour y accéder rapidement.</div>
+        <div class="step-text" data-i18n="step2"><strong>Tu l’ajoutes à ton écran d’accueil</strong> pour y accéder rapidement.</div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
-        <div class="step-text"><strong>Le client scanne ton QR code</strong> puis enregistre ton contact.</div>
+        <div class="step-text" data-i18n="step3"><strong>Le client scanne ton QR code</strong> puis enregistre ton contact.</div>
       </div>
     </div>
 
-    <button class="btn-start" onclick="goTo('viewForm')">Créer ma carte →</button>
+    <button class="btn-start" onclick="goTo('viewForm')" data-i18n="start">Créer ma carte →</button>
   </div>
 </div>
 
@@ -397,91 +400,92 @@
   <div class="form-header">
     <button class="btn-back" onclick="goTo('viewHome')">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Retour
+      <span data-i18n="back">Retour</span>
     </button>
-    <div class="form-header-title">Mes informations</div>
+    <div class="form-header-title" data-i18n="myInfo">Mes informations</div>
+    <div class="lang-switch"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button></div>
   </div>
   <div class="form-scroll">
-    <div class="form-section">Identité</div>
+    <div class="form-section" data-i18n="identity">Identité</div>
     <div class="field-group">
       <div class="field-row">
-        <label class="field-label">Prénom</label>
+        <label class="field-label" data-i18n="first">Prénom</label>
         <input class="field-input" id="fn" type="text" placeholder="Thomas" autocomplete="given-name">
       </div>
       <div class="field-row">
-        <label class="field-label">Nom</label>
+        <label class="field-label" data-i18n="last">Nom</label>
         <input class="field-input" id="ln" type="text" placeholder="Perrin" autocomplete="family-name">
       </div>
       <div class="field-row">
-        <label class="field-label">Poste</label>
-        <input class="field-input" id="jt" type="text" placeholder="Coordinateur Marketing" autocomplete="organization-title">
+        <label class="field-label" data-i18n="job">Poste</label>
+        <input class="field-input" id="jt" type="text" data-i18n-ph="phJob" placeholder="Coordinateur Marketing" autocomplete="organization-title">
       </div>
     </div>
-    <div class="form-section">Contact</div>
+    <div class="form-section" data-i18n="contact">Contact</div>
     <div class="field-group">
       <div class="field-row">
-        <label class="field-label">Mobile</label>
-        <input class="field-input" id="p1" type="tel" placeholder="+33 6 XX XX XX XX" autocomplete="tel">
+        <label class="field-label" data-i18n="mobile">Mobile</label>
+        <input class="field-input" id="p1" type="tel" placeholder="+32 4XX XX XX XX" autocomplete="tel">
       </div>
       <div class="field-row">
-        <label class="field-label">Fixe</label>
-        <input class="field-input" id="p2" type="tel" placeholder="+33 X XX XX XX XX">
+        <label class="field-label" data-i18n="landline">Fixe</label>
+        <input class="field-input" id="p2" type="tel" placeholder="+32 XX XX XX XX">
       </div>
       <div class="field-row">
-        <label class="field-label">Email</label>
+        <label class="field-label" data-i18n="email">Email</label>
         <input class="field-input" id="em" type="text" placeholder="thomas.perrin@toptex.fr" autocomplete="email">
       </div>
     </div>
-    <div class="form-section">Autres</div>
+    <div class="form-section" data-i18n="other">Autres</div>
     <div class="field-group">
       <div class="field-row">
-        <label class="field-label">Site web</label>
-        <input class="field-input" id="wb" type="text" placeholder="https://www.toptex.fr/">
+        <label class="field-label" data-i18n="web">Site web</label>
+        <input class="field-input" id="wb" type="text" placeholder="https://www.toptex.com">
       </div>
       <div class="field-row">
-        <label class="field-label">Adresse</label>
-        <input class="field-input" id="ad" type="text" placeholder="TopTex Group, 10 avenue du girou 31621 Castelnau-d'Estrétefonds">
+        <label class="field-label" data-i18n="address">Adresse</label>
+        <input class="field-input" id="ad" type="text" data-i18n-ph="phAddr" placeholder="Garocentre Sud (Magna Park), Rue de la Communauté Urbaine du Centre, 1, 7110 Houdeng-Goegnies, Belgique">
       </div>
     </div>
 
-    <div class="form-section">Conseiller(e) commercial(e) <span style="color:var(--border2);font-size:9px;margin-left:4px;">OPTIONNEL</span></div>
+    <div class="form-section"><span data-i18n="adviserSection">Conseiller(e) commercial(e)</span> <span data-i18n="optional" style="color:var(--border2);font-size:9px;margin-left:4px;">OPTIONNEL</span></div>
     <div class="field-group">
       <div class="field-row">
-        <label class="field-label">Prénom</label>
+        <label class="field-label" data-i18n="first">Prénom</label>
         <input class="field-input" id="afn" type="text" placeholder="Marie" autocomplete="given-name">
       </div>
       <div class="field-row">
-        <label class="field-label">Nom</label>
+        <label class="field-label" data-i18n="last">Nom</label>
         <input class="field-input" id="aln" type="text" placeholder="Dupont" autocomplete="family-name">
       </div>
       <div class="field-row">
-        <label class="field-label">Poste</label>
-        <input class="field-input" id="ajt" type="text" placeholder="Conseillère commerciale">
+        <label class="field-label" data-i18n="job">Poste</label>
+        <input class="field-input" id="ajt" type="text" data-i18n-ph="phAdvJob" placeholder="Conseillère commerciale">
       </div>
       <div class="field-row">
-        <label class="field-label">Mobile</label>
-        <input class="field-input" id="ap1" type="tel" placeholder="+33 6 XX XX XX XX">
+        <label class="field-label" data-i18n="mobile">Mobile</label>
+        <input class="field-input" id="ap1" type="tel" placeholder="+32 4XX XX XX XX">
       </div>
       <div class="field-row">
-        <label class="field-label">Fixe</label>
-        <input class="field-input" id="ap2" type="tel" placeholder="+33 X XX XX XX XX">
+        <label class="field-label" data-i18n="landline">Fixe</label>
+        <input class="field-input" id="ap2" type="tel" placeholder="+32 XX XX XX XX">
       </div>
       <div class="field-row">
-        <label class="field-label">Email</label>
+        <label class="field-label" data-i18n="email">Email</label>
         <input class="field-input" id="aem" type="text" placeholder="m.dupont@toptex.fr">
       </div>
       <div class="field-row">
-        <label class="field-label">Site web</label>
-        <input class="field-input" id="awb" type="text" placeholder="https://www.toptex.fr/">
+        <label class="field-label" data-i18n="web">Site web</label>
+        <input class="field-input" id="awb" type="text" placeholder="https://www.toptex.com">
       </div>
       <div class="field-row">
-        <label class="field-label">Adresse</label>
-        <input class="field-input" id="aad" type="text" placeholder="TopTex Group, 10 avenue du girou 31621 Castelnau-d'Estrétefonds">
+        <label class="field-label" data-i18n="address">Adresse</label>
+        <input class="field-input" id="aad" type="text" data-i18n-ph="phAddr" placeholder="Garocentre Sud (Magna Park), Rue de la Communauté Urbaine du Centre, 1, 7110 Houdeng-Goegnies, Belgique">
       </div>
     </div>
   </div>
   <div class="form-footer">
-    <button class="btn-generate" onclick="generateCard()">Générer ma carte →</button>
+    <button class="btn-generate" onclick="generateCard()" data-i18n="generate">Générer ma carte →</button>
   </div>
 </div>
 
@@ -490,9 +494,10 @@
   <div style="padding:calc(env(safe-area-inset-top, 0px) + 18px) 20px 0; display:flex; align-items:center; gap:12px;">
     <button class="btn-back" onclick="goTo('viewForm')">
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      Modifier
+      <span data-i18n="edit">Modifier</span>
     </button>
-    <div style="font-size:15px; font-weight:500;">Ma carte</div>
+    <div style="font-size:15px; font-weight:500;" data-i18n="myCard">Ma carte</div>
+    <div class="lang-switch"><button type="button" data-lang="fr" onclick="setLang('fr')">FR</button><button type="button" data-lang="en" onclick="setLang('en')">EN</button></div>
   </div>
 
   <div class="card-view-scroll">
@@ -511,14 +516,14 @@
 
     <!-- Tabs QR -->
     <div class="qr-tabs" id="qrTabs" style="display:none;">
-      <button class="qr-tab active" id="tabMe" onclick="switchQR('me')">Ma carte</button>
-      <button class="qr-tab" id="tabAdviser" onclick="switchQR('adviser')">Mon/ma conseiller(e)</button>
+      <button class="qr-tab active" id="tabMe" onclick="switchQR('me')" data-i18n="myCard">Ma carte</button>
+      <button class="qr-tab" id="tabAdviser" onclick="switchQR('adviser')" data-i18n="tabAdviser">Mon/ma conseiller(e)</button>
     </div>
 
     <!-- QR principal -->
     <div class="qr-section" id="qrSectionMe">
       <div class="qr-wrapper"><div id="qrCode"></div></div>
-      <div class="qr-label">Le client scanne ce QR code avec son iPhone<br>et enregistre le contact instantanément.</div>
+      <div class="qr-label" data-i18n="qrMe">Le client scanne ce QR code avec son iPhone<br>et enregistre le contact instantanément.</div>
     </div>
 
     <!-- QR conseiller -->
@@ -533,7 +538,7 @@
         </div>
       </div>
       <div class="qr-wrapper"><div id="qrCodeAdviser"></div></div>
-      <div class="qr-label">QR code de votre conseiller(e)<br>à faire scanner par le client.</div>
+      <div class="qr-label" data-i18n="qrAdv">QR code de votre conseiller(e)<br>à faire scanner par le client.</div>
     </div>
   
 
@@ -547,7 +552,7 @@
       </div>
       <div>
         <div class="action-btn-label" id="btnDownloadLabel">Télécharger mon QR code</div>
-        <div class="action-btn-sub">Image .png — pour signature email, impression...</div>
+        <div class="action-btn-sub" data-i18n="dlSub">Image .png — pour signature email, impression...</div>
       </div>
     </button>
 
@@ -561,14 +566,14 @@
         </svg>
       </div>
       <div>
-        <div class="install-banner-title">Ajouter à l'écran d'accueil iPhone</div>
-        <div class="install-banner-text">Accède à ta carte en 1 tap, sans ouvrir le navigateur.</div>
-        <div class="install-banner-cta">Voir comment faire →</div>
+        <div class="install-banner-title" data-i18n="bTitle">Ajouter à l'écran d'accueil iPhone</div>
+        <div class="install-banner-text" data-i18n="bText">Accède à ta carte en 1 tap, sans ouvrir le navigateur.</div>
+        <div class="install-banner-cta" data-i18n="bCta">Voir comment faire →</div>
       </div>
     </div>
 
-    <button class="btn-edit" onclick="goTo('viewForm')">Modifier mes informations</button>
-    <button class="btn-edit" onclick="resetCard()" style="margin-top:8px;">Réinitialiser ma carte</button>
+    <button class="btn-edit" onclick="goTo('viewForm')" data-i18n="editInfo">Modifier mes informations</button>
+    <button class="btn-edit" onclick="resetCard()" style="margin-top:8px;" data-i18n="reset">Réinitialiser ma carte</button>
   </div>
 </div>
 
@@ -576,8 +581,8 @@
 <div class="modal-overlay" id="installModal" onclick="closeInstallModal(event)">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <div class="modal-title">Ajouter à l'écran d'accueil</div>
-    <div class="modal-sub">Suis ces 3 étapes dans Safari sur ton iPhone pour avoir ta carte en accès direct.</div>
+    <div class="modal-title" data-i18n="mTitle">Ajouter à l'écran d'accueil</div>
+    <div class="modal-sub" data-i18n="mSub">Suis ces 3 étapes dans Safari sur ton iPhone pour avoir ta carte en accès direct.</div>
 
     <div class="install-steps">
       <div class="install-step">
@@ -596,8 +601,8 @@
           </svg>
         </div>
         <div>
-          <div class="install-step-label">Ouvre cette page dans Safari</div>
-          <div class="install-step-sub">Assure-toi d'utiliser Safari — pas Chrome ni un autre navigateur.</div>
+          <div class="install-step-label" data-i18n="i1">Ouvre cette page dans Safari</div>
+          <div class="install-step-sub" data-i18n="i1s">Assure-toi d'utiliser Safari — pas Chrome ni un autre navigateur.</div>
         </div>
       </div>
 
@@ -611,8 +616,8 @@
           </svg>
         </div>
         <div>
-          <div class="install-step-label">Appuie sur l'icône Partager</div>
-          <div class="install-step-sub">C'est le bouton avec la flèche vers le haut, en bas de l'écran Safari.</div>
+          <div class="install-step-label" data-i18n="i2">Appuie sur l'icône Partager</div>
+          <div class="install-step-sub" data-i18n="i2s">C'est le bouton avec la flèche vers le haut, en bas de l'écran Safari.</div>
         </div>
       </div>
 
@@ -625,13 +630,13 @@
           </svg>
         </div>
         <div>
-          <div class="install-step-label">Choisis "Sur l'écran d'accueil"</div>
-          <div class="install-step-sub">Fais défiler le menu vers le bas, appuie sur cette option puis sur "Ajouter".</div>
+          <div class="install-step-label" data-i18n="i3">Choisis "Sur l'écran d'accueil"</div>
+          <div class="install-step-sub" data-i18n="i3s">Fais défiler le menu vers le bas, appuie sur cette option puis sur "Ajouter".</div>
         </div>
       </div>
     </div>
 
-    <button class="btn-modal-close" onclick="closeInstallModal()">C'est compris ✓</button>
+    <button class="btn-modal-close" onclick="closeInstallModal()" data-i18n="gotIt">C'est compris ✓</button>
   </div>
 </div>
 
@@ -645,6 +650,168 @@ let adviser = {};
 let activeQR = 'me';
 
 const STORAGE_KEY = 'kariban_vcard_app_state_v2';
+
+const LANG_KEY = 'kariban_vcard_lang';
+const I18N = {
+  "fr": {
+    "headline": "Ta carte de visite<br><strong>toujours dans ta poche.</strong>",
+    "sub": "Crée ta carte de visite virtuelle en 2 minutes. Partage ton QR code. Le client enregistre ton contact instantanément.",
+    "how": "Comment ça marche",
+    "step1": "<strong>Tu crées ta carte</strong> avec tes coordonnées professionnelles.",
+    "step2": "<strong>Tu l’ajoutes à ton écran d’accueil</strong> pour y accéder rapidement.",
+    "step3": "<strong>Le client scanne ton QR code</strong> puis enregistre ton contact.",
+    "start": "Créer ma carte →",
+    "back": "Retour",
+    "edit": "Modifier",
+    "myInfo": "Mes informations",
+    "identity": "Identité",
+    "contact": "Contact",
+    "other": "Autres",
+    "adviserSection": "Conseiller(e) commercial(e)",
+    "optional": "OPTIONNEL",
+    "first": "Prénom",
+    "last": "Nom",
+    "job": "Poste",
+    "mobile": "Mobile",
+    "landline": "Fixe",
+    "email": "Email",
+    "web": "Site web",
+    "address": "Adresse",
+    "generate": "Générer ma carte →",
+    "myCard": "Ma carte",
+    "tabAdviser": "Mon/ma conseiller(e)",
+    "qrMe": "Le client scanne ce QR code avec son iPhone<br>et enregistre le contact instantanément.",
+    "qrAdv": "QR code de votre conseiller(e)<br>à faire scanner par le client.",
+    "dlMe": "Télécharger mon QR code",
+    "dlAdv": "Télécharger le QR code conseiller",
+    "dlSub": "Image .png — pour signature email, impression...",
+    "bTitle": "Ajouter à l'écran d'accueil iPhone",
+    "bText": "Accède à ta carte en 1 tap, sans ouvrir le navigateur.",
+    "bCta": "Voir comment faire →",
+    "editInfo": "Modifier mes informations",
+    "reset": "Réinitialiser ma carte",
+    "mTitle": "Ajouter à l'écran d'accueil",
+    "mSub": "Suis ces 3 étapes dans Safari sur ton iPhone pour avoir ta carte en accès direct.",
+    "i1": "Ouvre cette page dans Safari",
+    "i1s": "Assure-toi d'utiliser Safari — pas Chrome ni un autre navigateur.",
+    "i2": "Appuie sur l'icône Partager",
+    "i2s": "C'est le bouton avec la flèche vers le haut, en bas de l'écran Safari.",
+    "i3": "Choisis \"Sur l'écran d'accueil\"",
+    "i3s": "Fais défiler le menu vers le bas, appuie sur cette option puis sur \"Ajouter\".",
+    "gotIt": "C'est compris ✓",
+    "pageTitle": "Kariban — Carte de visite digitale",
+    "needName": "Remplis au moins ton prénom ou nom.",
+    "qrFail": "Impossible de générer ce QR code",
+    "namePh": "Prénom Nom",
+    "advisor": "Conseiller(e)",
+    "genFirst": "Génère d’abord ta carte.",
+    "qrDone": "QR code téléchargé",
+    "noContact": "Aucun contact disponible",
+    "vcfDone": "Contact téléchargé",
+    "resetDone": "Carte réinitialisée",
+    "phAddr": "Garocentre Sud (Magna Park), Rue de la Communauté Urbaine du Centre, 1, 7110 Houdeng-Goegnies, Belgique",
+    "phJob": "Coordinateur Marketing",
+    "phAdvJob": "Conseillère commerciale"
+  },
+  "en": {
+    "headline": "Your business card,<br><strong>always in your pocket.</strong>",
+    "sub": "Create your digital business card in 2 minutes. Share your QR code. Your client saves your contact instantly.",
+    "how": "How it works",
+    "step1": "<strong>Create your card</strong> with your work contact details.",
+    "step2": "<strong>Add it to your home screen</strong> for quick access.",
+    "step3": "<strong>Your client scans your QR code</strong> and saves your contact.",
+    "start": "Create my card →",
+    "back": "Back",
+    "edit": "Edit",
+    "myInfo": "My details",
+    "identity": "Identity",
+    "contact": "Contact",
+    "other": "Other",
+    "adviserSection": "Sales advisor",
+    "optional": "OPTIONAL",
+    "first": "First name",
+    "last": "Last name",
+    "job": "Job title",
+    "mobile": "Mobile",
+    "landline": "Landline",
+    "email": "Email",
+    "web": "Website",
+    "address": "Address",
+    "generate": "Generate my card →",
+    "myCard": "My card",
+    "tabAdviser": "My advisor",
+    "qrMe": "Your client scans this QR code with their iPhone<br>and saves the contact instantly.",
+    "qrAdv": "Your advisor’s QR code,<br>for the client to scan.",
+    "dlMe": "Download my QR code",
+    "dlAdv": "Download advisor QR code",
+    "dlSub": ".png image — for email signature, print...",
+    "bTitle": "Add to iPhone home screen",
+    "bText": "Open your card in 1 tap, without opening the browser.",
+    "bCta": "See how →",
+    "editInfo": "Edit my details",
+    "reset": "Reset my card",
+    "mTitle": "Add to home screen",
+    "mSub": "Follow these 3 steps in Safari on your iPhone for direct access to your card.",
+    "i1": "Open this page in Safari",
+    "i1s": "Make sure you use Safari, not Chrome or another browser.",
+    "i2": "Tap the Share icon",
+    "i2s": "The button with the upward arrow, at the bottom of the Safari screen.",
+    "i3": "Choose \"Add to Home Screen\"",
+    "i3s": "Scroll down the menu, tap this option, then \"Add\".",
+    "gotIt": "Got it ✓",
+    "pageTitle": "Kariban — Digital business card",
+    "needName": "Enter at least your first or last name.",
+    "qrFail": "Unable to generate this QR code",
+    "namePh": "First Last",
+    "advisor": "Advisor",
+    "genFirst": "Generate your card first.",
+    "qrDone": "QR code downloaded",
+    "noContact": "No contact available",
+    "vcfDone": "Contact downloaded",
+    "resetDone": "Card reset",
+    "phAddr": "Garocentre Sud (Magna Park), Rue de la Communauté Urbaine du Centre, 1, 7110 Houdeng-Goegnies, Belgium",
+    "phJob": "Marketing Coordinator",
+    "phAdvJob": "Sales Advisor"
+  }
+};
+let lang = 'fr';
+
+function tr(key) {
+  return I18N[lang][key];
+}
+
+function initLang() {
+  let saved = null;
+  try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+  const fromUrl = new URLSearchParams(window.location.search).get('lang');
+  lang = I18N[fromUrl] ? fromUrl : (I18N[saved] ? saved : 'fr');
+}
+
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.title = tr('pageTitle');
+  document.querySelectorAll('[data-i18n]').forEach(function(el) {
+    el.innerHTML = tr(el.dataset.i18n);
+  });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el) {
+    el.placeholder = tr(el.dataset.i18nPh);
+  });
+  document.querySelectorAll('.lang-switch button').forEach(function(b) {
+    b.classList.toggle('active', b.dataset.lang === lang);
+  });
+  document.getElementById('cardName').textContent = tr('namePh');
+  document.getElementById('btnDownloadLabel').textContent = tr(activeQR === 'adviser' ? 'dlAdv' : 'dlMe');
+  if (hasSavedCard()) renderCard();
+}
+
+function setLang(next) {
+  lang = next;
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+  const url = new URL(window.location.href);
+  url.searchParams.set('lang', lang);
+  window.history.replaceState({}, '', url.toString());
+  applyLang();
+}
 
 function val(id) {
   const el = document.getElementById(id);
@@ -758,7 +925,7 @@ function updateShareUrl(silent) {
   collectFormData();
 
   if (!d.fn && !d.ln) {
-    if (!silent) showToast('Remplis au moins ton prénom ou nom.');
+    if (!silent) showToast(tr('needName'));
     return;
   }
 
@@ -946,22 +1113,22 @@ function makeQR(elId, text, size) {
   } catch (e) {
     console.error('QR generation failed for', elId, e, text);
     el.innerHTML = '';
-    showToast('Impossible de générer ce QR code');
+    showToast(tr('qrFail'));
   }
 }
   
 function renderCard() {
   document.getElementById('cardAvatar').textContent = ini(d);
-  document.getElementById('cardName').textContent = (d.fn + ' ' + d.ln).trim() || 'Prénom Nom';
+  document.getElementById('cardName').textContent = (d.fn + ' ' + d.ln).trim() || tr('namePh');
   document.getElementById('cardJob').textContent = d.jt || '';
   document.getElementById('cardJob').style.display = d.jt ? '' : 'none';
 
   let body = '';
-  if (d.p1) body += row('#34C759', phoneIcon(), 'Mobile', d.p1);
-  if (d.p2) body += row('#34C759', phoneIcon(), 'Fixe', d.p2);
-  if (d.em) body += row('#007AFF', emailIcon(), 'Email', d.em);
+  if (d.p1) body += row('#34C759', phoneIcon(), tr('mobile'), d.p1);
+  if (d.p2) body += row('#34C759', phoneIcon(), tr('landline'), d.p2);
+  if (d.em) body += row('#007AFF', emailIcon(), tr('email'), d.em);
   if (d.wb) body += row('#5856D6', webIcon(), 'Web', d.wb);
-  if (d.ad) body += row('#FF9500', mapIcon(), 'Adresse', d.ad);
+  if (d.ad) body += row('#FF9500', mapIcon(), tr('address'), d.ad);
   document.getElementById('cardBody').innerHTML = body;
 
   makeQR('qrCode', buildVCard(d), 180);
@@ -974,7 +1141,7 @@ function renderCard() {
     tabs.style.display = 'flex';
     adviserSection.style.display = activeQR === 'adviser' ? 'flex' : 'none';
 
-    const aName = (adviser.fn + ' ' + adviser.ln).trim() || 'Conseiller(e)';
+    const aName = (adviser.fn + ' ' + adviser.ln).trim() || tr('advisor');
     document.getElementById('adviserAvatar').textContent = ini(adviser);
     document.getElementById('adviserName').textContent = aName;
     document.getElementById('adviserJob').textContent = adviser.jt || '';
@@ -1004,15 +1171,15 @@ function switchQR(tab) {
 
   const lbl = document.getElementById('btnDownloadLabel');
   lbl.textContent = tab === 'me'
-    ? 'Télécharger mon QR code'
-    : 'Télécharger le QR code conseiller';
+    ? tr('dlMe')
+    : tr('dlAdv');
 }
 
 function generateCard() {
   collectFormData();
 
   if (!d.fn && !d.ln) {
-    showToast('Remplis au moins ton prénom ou nom.');
+    showToast(tr('needName'));
     return;
   }
 
@@ -1027,7 +1194,7 @@ function downloadQR() {
   const canvas = document.getElementById(hid).querySelector('canvas');
 
   if (!canvas) {
-    showToast('Génère d’abord ta carte.');
+    showToast(tr('genFirst'));
     return;
   }
 
@@ -1040,7 +1207,7 @@ function downloadQR() {
   a.href = canvas.toDataURL('image/png');
   a.click();
 
-  showToast('QR code téléchargé');
+  showToast(tr('qrDone'));
 }
 
 function downloadVCF() {
@@ -1048,7 +1215,7 @@ function downloadVCF() {
   const vcard = buildVCard(obj);
 
   if (!vcard || (!obj.fn && !obj.ln && !obj.em && !obj.p1)) {
-    showToast('Aucun contact disponible');
+    showToast(tr('noContact'));
     return;
   }
 
@@ -1070,7 +1237,7 @@ function downloadVCF() {
     URL.revokeObjectURL(url);
   }, 1000);
 
-  showToast('Contact téléchargé');
+  showToast(tr('vcfDone'));
 }
 
 function openInstallModal() {
@@ -1095,7 +1262,7 @@ function resetCard() {
   fillFormFromData();
 
   document.getElementById('cardBody').innerHTML = '';
-  document.getElementById('cardName').textContent = 'Prénom Nom';
+  document.getElementById('cardName').textContent = tr('namePh');
   document.getElementById('cardJob').textContent = '';
   document.getElementById('cardJob').style.display = 'none';
   document.getElementById('cardAvatar').textContent = 'KG';
@@ -1111,7 +1278,7 @@ function resetCard() {
   window.history.replaceState({}, '', url.toString());
 
   goTo('viewHome');
-  showToast('Carte réinitialisée');
+  showToast(tr('resetDone'));
 }
 
 function showToast(msg) {
@@ -1147,8 +1314,10 @@ function restoreApp() {
   }
 }
 document.addEventListener('DOMContentLoaded', function() {
+  initLang();
   attachAutosave();
   restoreApp();
+  applyLang();
 });
 </script>
 </body>
